@@ -1,0 +1,60 @@
+name: 에이전트 작업 (Agent task)
+description: 에이전트에게 맡길 수 있는 원자적 작업 1건 — 한 PR 로 끝나는 크기
+title: "[task] "
+labels: ["agent-task"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **한 이슈 = 한 PR.** 하루 안에 사람이 리뷰할 수 있는 크기로 쪼갠다.
+        수용 기준은 테스트로 확인할 수 있는 문장으로 쓴다.
+  - type: textarea
+    id: goal
+    attributes:
+      label: 목표
+      description: 무엇을, 왜
+      placeholder: 선택한 여러 할 일을 한 번에 완료 처리한다
+    validations:
+      required: true
+  - type: textarea
+    id: acceptance
+    attributes:
+      label: 수용 기준 (Acceptance criteria)
+      description: 체크박스로, 각 항목이 테스트 1개 이상이 되도록
+      value: |
+        - [ ]
+        - [ ]
+        - [ ] 새 동작마다 테스트가 있고, 기존 테스트는 모두 통과한다
+    validations:
+      required: true
+  - type: input
+    id: files
+    attributes:
+      label: 바꿀 것으로 예상되는 파일
+      placeholder: backend/src/routes/items.py, backend/src/persistence/*.py
+  - type: textarea
+    id: out_of_scope
+    attributes:
+      label: 범위 밖
+      placeholder: 클라이언트(UI) 변경
+  - type: dropdown
+    id: size
+    attributes:
+      label: 크기
+      options:
+        - S (파일 1~2개, 1시간 이내)
+        - M (파일 3~5개, 반나절)
+        - L (쪼개야 함)
+    validations:
+      required: true
+  - type: dropdown
+    id: agent
+    attributes:
+      label: 담당 (비워 두면 agent_triage.sh 가 추천)
+      options:
+        - 미정
+        - claude
+        - codex
+        - copilot
+        - human
+      default: 0
